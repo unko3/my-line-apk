@@ -177,7 +177,7 @@ def get_supported_versions(patches_list: list, package_name: str) -> list:
         return [int(x) for x in re.findall(r'\d+', v)]
     
     sorted_versions = sorted(list(versions_set), key=parse_ver)
-    return sorted_versions[-5:]
+    return sorted_versions # [-5:]
 
 
 # 指定されたAPKバージョンと互換性のあるすべてのパッチを抽出する
@@ -290,7 +290,8 @@ def process(tag: str, is_pre: bool, target_app: str, upstream_repo: str):
         
         final_line_ver = None
         line_input = None
-        for version in reversed(line_versions):
+#        for version in reversed(line_versions):
+        for version in line_versions:
             try:
                 line_input, final_line_ver = fetch_and_prepare_line_apk(version)
                 break 
