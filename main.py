@@ -336,7 +336,7 @@ def main():
     parser.add_argument("--app", choices=["line", "all"], default="all", help="Which app to build")
     args = parser.parse_args()
 
-    repo_url = "monsivamon/line-apk" 
+    repo_url = "unko3/line-apk" 
     upstream_repo = "andrewliang25/morphe-patches"
 
     print(f"\n[STEP 1] Fetching release history... (Mode: {args.app.upper()})")
